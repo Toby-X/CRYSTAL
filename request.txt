@@ -1,0 +1,75 @@
+CRYSTAL package manifest for local installation
+
+Core packages used by the cleaned CRYSTAL code:
+- MASS
+- RSpectra
+- nnls
+- clue
+
+Packages used in the raw simulation workflows:
+- doSNOW
+- gtools
+- Matrix
+- tictoc
+- GDINA
+- ggpubr
+- tidyverse
+
+Packages used in the raw application and plotting workflows:
+- EdSurvey
+- FNN
+- data.table
+- stringr
+- readxl
+- cdmTools
+- plotly
+- dplyr
+- RColorBrewer
+- irlba
+- bcv
+- pheatmap
+- patchwork
+- scales
+- vegan
+- htmlwidgets
+- webshot
+- latex2exp
+
+One-shot installation command:
+install.packages(c(
+  "clue",
+  "data.table",
+  "dplyr",
+  "doSNOW",
+  "EdSurvey",
+  "FNN",
+  "GDINA",
+  "ggpubr",
+  "gtools",
+  "htmlwidgets",
+  "irlba",
+  "latex2exp",
+  "nnls",
+  "patchwork",
+  "pheatmap",
+  "plotly",
+  "RColorBrewer",
+  "readxl",
+  "RSpectra",
+  "scales",
+  "stringr",
+  "tictoc",
+  "tidyverse",
+  "vegan",
+  "webshot",
+  "bcv",
+  "cdmTools"
+))
+
+Packages usually bundled with standard R installations:
+- MASS
+- Matrix
+
+Extra note:
+- `webshot` may need a browser backend such as PhantomJS if you use the
+  original figure export workflow.
