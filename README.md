@@ -297,5 +297,5 @@ The five current inference studies, completed results and original-style QQ
 figures are included. They use positive dense Theta, H0=0.4, shifted
 coordinates 0.3 and 1,000 replications at each sample size. All paths are
 relative, and this upload contains no shell or Slurm scripts. See
-[INFERENCE_UPDATE.md](INFERENCE_UPDATE.md) for the entry points, generation
+[inference guide](code/simulation/Inference/README.md) for the entry points, generation
 protocol, tested coordinates and plotting commands.
