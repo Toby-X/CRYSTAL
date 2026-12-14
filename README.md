@@ -12,13 +12,11 @@ All paths in this README are relative to the repository root. Run every command 
 ├── LICENSE
 ├── code/
 ├── data/
-├── manuscript/
 └── output/
 ```
 
 - `code/` contains the CRYSTAL methods and the application and simulation programs.
 - `data/` contains the application data; see `data/DATA_DICTIONARY.md` for details.
-- `manuscript/` contains the accompanying manuscript material when distributed with the repository.
 - `output/` contains the saved numerical results, plotting programs, and published figures.
 
 ## Software
