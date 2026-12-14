@@ -1,0 +1,6 @@
+Combined CRYSTAL and ACDM source: output/simulation/parameter_estimation_and_comparison/ACDM_comparison/K10_16.rds
+Output: output/figures/generated/simulation/parameter_estimation_and_comparison/ACDM_comparison/mmle_analyze_paired_boxplots_tables
+Rows analyzed: 800
+All CRYSTAL fits successful: TRUE
+All ACDM fits successful: TRUE
+Matched K/repetition/seed keys: TRUE

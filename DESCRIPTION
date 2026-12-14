@@ -2,9 +2,9 @@ Package: CRYSTAL
 Title: Spectral Methods for Overlapping Clustering
 Version: 0.1.0
 Authors@R: person("Zhiyu", "Xu", role = c("aut", "cre"))
-Description: Cleaned research code for CRYSTAL spectral estimators,
-    including binary, known-Q, and Poisson variants together with
-    lightweight simulation utilities.
+Description: Spectral estimators for overlapping clustering, simulation
+    studies, and applications to bird abundance and TIMSS responses.
+    See code/required_packages.txt for the full analysis dependencies.
 License: MIT + file LICENSE
 Depends: R (>= 4.1.0)
 Imports:

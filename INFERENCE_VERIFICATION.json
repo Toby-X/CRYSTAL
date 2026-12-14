@@ -1,0 +1,64 @@
+{
+  "verified_at_America_New_York": "2026-10-23T19:48:49-04:00",
+  "upload_contains_current_inference": true,
+  "generation": "Dense positive Theta, no Q loading generation; Bernoulli normalized positive uniform weights, Poisson 0.2+Exp(rate=1)",
+  "theta_null": 0.4,
+  "theta_alternative": 0.3,
+  "optional_theta_null_argument": false,
+  "hardcoded_absolute_inference_paths": false,
+  "shell_files": 0,
+  "original_simulation_and_method_R_filenames_restored": 7,
+  "original_plot_R_filenames_restored": 5,
+  "all_inference_and_shared_method_R_files_parse": 14,
+  "saved_sample_size_settings": 19,
+  "saved_repetitions_per_setting": 1000,
+  "saved_finite_pvalues": 100000,
+  "all_saved_pvalues_exactly_match_verified_results": true,
+  "isolated_execution_cases": [
+    {
+      "study": "bernoulli",
+      "N": "500",
+      "replications": "2",
+      "valid_pvalues": "8",
+      "max_difference_verified_results": "1.18793863634892e-14"
+    },
+    {
+      "study": "poisson",
+      "N": "500",
+      "replications": "2",
+      "valid_pvalues": "8",
+      "max_difference_verified_results": "1.0769163338864e-14"
+    },
+    {
+      "study": "small_N",
+      "N": "100",
+      "replications": "2",
+      "valid_pvalues": "8",
+      "max_difference_verified_results": "7.105427357601e-15"
+    },
+    {
+      "study": "K5_estimated",
+      "N": "500",
+      "replications": "2",
+      "valid_pvalues": "14",
+      "max_difference_verified_results": "1.00475183728577e-14"
+    },
+    {
+      "study": "K5_oracle",
+      "N": "500",
+      "replications": "2",
+      "valid_pvalues": "14",
+      "max_difference_verified_results": "1.0991207943789e-14"
+    }
+  ],
+  "isolated_execution_uses_only_upload_files": true,
+  "QQ_PDFs_regenerated": 23,
+  "all_QQ_graphics_text_dimensions_match_verified_current_figures": true,
+  "all_QQ_PDFs_rendered_and_visually_inspected": true,
+  "current_compilable_table_source_and_existing_PDF_included": true,
+  "unrelated_files_verified_unchanged": 201,
+  "new_production_Monte_Carlo_run": false,
+  "HPC_parallel_execution_verified": false,
+  "parallel_execution_note": "Local socket creation is blocked; sequential isolated checks passed.",
+  "ZIP_verification": "Every archived payload is checked against this folder; macOS metadata and Python caches are excluded."
+}

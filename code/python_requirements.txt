@@ -1,0 +1,3 @@
+# Optional application PDF readability audit.
+pypdf>=6.0
+reportlab>=4.0

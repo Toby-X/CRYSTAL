@@ -9,7 +9,7 @@ if (exists("CRYSTAL_PROJECT_ROOT", inherits = TRUE)) {
   stop("Unable to infer the CRYSTAL project root. Set CRYSTAL_PROJECT_ROOT before sourcing code/load_crystal.R.")
 }
 
-source(file.path(crystal_project_root, "code", "crystal_utils.R"))
+source(file.path(crystal_project_root, "code", "legacy", "crystal_utils.R"))
 source_crystal_modules(crystal_project_root)
 
 rm(loader_frame, crystal_project_root)

@@ -1,0 +1,17 @@
+.DS_Store
+._*
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+Rplots.pdf
+__pycache__/
+*.py[cod]
+*.o
+*.so
+*.dll
+*.dylib
+simulations/results/
+code/simulation/General_CRYSTAL/IBP_comparison/IBP_sampler/config.log
+code/simulation/General_CRYSTAL/IBP_comparison/IBP_sampler/config.status
+code/simulation/General_CRYSTAL/IBP_comparison/IBP_sampler/src/Makevars

@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,multirow,graphicx,amsmath}
+\pagestyle{empty}
+
+% Standalone preview document: compile this file directly with pdflatex.
+% To transfer tables into revision1/main_rev1.tex or revision1/supp_rev1.tex,
+% copy the corresponding table environments.
+% Labels match the previous tables; replace those tables rather than adding duplicates.
+% All entries were checked against 1,000 raw replications per setting.
+% Rates and recovery proportions are rounded to three decimals.
+% MAE / 10^{-3} means 1,000 times the mean entrywise absolute error of A.
+% Null = 0.4; alternative = 0.3; all true Theta entries are strictly positive.
+% H1 values in the power rows describe the simulated truth, not one-sided tests.
+% The simulation hypotheses are two-sided.
+% Saved p-values and study designs are under output/simulation/Inference/.
+
+\begin{document}
+
+% TABLE 1: main-text Bernoulli inference (tab:inf_ber).
+% Joint-null/power rows come from rejection_rates.csv and were verified
+% against p_values.csv at N=500,1000,2000,4000.
+% The single-entry row is reconstructed from the joint_null records:
+% T = (estimate3 - 0.4)^2 / covariance33; p = Pr(chi-square_1 >= T).
+% It tests theta[1,3]=0.4 on the same target row as the joint null.
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\resizebox{0.80\textwidth}{!}{%
+\begin{tabular}{ccccccc}
+\toprule
+\multirow{2}{*}{Setting}
+& \multirow{2}{*}{$H_0$}
+& \multirow{2}{*}{$H_1$}
+& \multicolumn{4}{c}{Sample Size ($N=J$)} \\
+\cmidrule(lr){4-7}
+& & & 500 & 1000 & 2000 & 4000 \\
+\midrule
+\multirow{2}{*}{$H_0$ is true}
+& $0.4$ & $\neq 0.4$ & 0.075 & 0.058 & 0.049 & 0.042 \\
+& $(0.4,0.4)$ & $\neq(0.4,0.4)$ & 0.070 & 0.064 & 0.059 & 0.042 \\
+\addlinespace
+\multirow{2}{*}{$H_1$ is true}
+& $(0.4,0.4)$ & $(0.3,0.3)$ & 1.000 & 1.000 & 1.000 & 1.000 \\
+& $(0.4,0.4)$ & $(0.3,0.4)$ & 0.880 & 0.986 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Average rejection rates over 1,000 independent replications for
+Bernoulli data with $K=3$ at significance level $\alpha=0.05$. The top block
+reports type-I error for the single-entry null $H_0:\theta_{1,3}=0.4$ and
+the joint null $H_0:(\theta_{1,2},\theta_{1,3})=(0.4,0.4)$.
+The bottom block reports joint-test power under the listed alternatives.
+All true loadings are strictly positive.}
+\label{tab:inf_ber}
+\end{table}
+
+\clearpage
+
+% TABLE 2: main-text Poisson inference (tab:inf_pois).
+% As in the previous main-text table, only the two type-I error rows are shown.
+% Single-entry rates are reconstructed by the same chi-square_1 calculation
+% as in Table 1; joint rates are checked against rejection_rates.csv.
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\resizebox{0.65\textwidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+\multirow{2}{*}{$H_0$}
+& \multirow{2}{*}{$H_1$}
+& \multicolumn{4}{c}{Sample Size ($N=J$)} \\
+\cmidrule(lr){3-6}
+& & 500 & 1000 & 2000 & 4000 \\
+\midrule
+$0.4$ & $\neq 0.4$ & 0.054 & 0.066 & 0.053 & 0.055 \\
+$(0.4,0.4)$ & $\neq(0.4,0.4)$ & 0.047 & 0.052 & 0.057 & 0.046 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Empirical type-I error rates over 1,000 independent replications
+for Poisson data with $K=3$ at significance level $\alpha=0.05$.
+The two rows test $H_0:\theta_{1,3}=0.4$ and
+$H_0:(\theta_{1,2},\theta_{1,3})=(0.4,0.4)$, respectively.
+All true loadings are strictly positive.}
+\label{tab:inf_pois}
+\end{table}
+
+\clearpage
+
+% TABLE 3: small-sample Poisson inference and latent-feature recovery.
+% Source columns: two_1 (single), one_1 (joint), A_exact, A_entry_error.
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\resizebox{0.80\textwidth}{!}{%
+\begin{tabular}{c|cc|c|c}
+\hline
+\multirow{2}{*}{$N$}
+& \multicolumn{2}{c|}{Type-I Error}
+& \multirow{2}{*}{Exact Recovery}
+& \multirow{2}{*}{MAE $/10^{-3}$} \\
+\cline{2-3}
+& Single Entry & Multiple Entries & & \\
+\hline
+100 & 0.072 & 0.086 & 0.495 & 3.097 \\
+150 & 0.071 & 0.073 & 0.762 & 0.782 \\
+200 & 0.052 & 0.063 & 0.886 & 0.250 \\
+\hline
+\end{tabular}%
+}
+\caption{Empirical type-I error rates, exact-recovery proportions, and mean
+absolute errors for $\mathbf A$ over 1,000 Poisson simulations with $K=3$
+and $N=J$. The single-entry test uses $H_0:\theta_{1,3}=0.4$, and the
+joint test uses $H_0:(\theta_{1,2},\theta_{1,3})=(0.4,0.4)$, at
+significance level $\alpha=0.05$. The final column reports the mean
+entrywise absolute error of the column-aligned estimate of $\mathbf A$,
+averaged over replications and divided by $10^{-3}$.}
+\label{tab:inf_pois_type1_recovery_mae}
+\end{table}
+
+\clearpage
+
+% TABLE 4: K=5 Poisson K5_estimated covariance.
+% Null rows are ordered by number of tested entries: 1, 2, 3, 4.
+% Power keys: four_entry_power_one, three_entry_power_one, four_entry_power_two.
+% Corresponding (item row, tested coordinates): (2,2:5), (3,3:5), (3,2:5).
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tabular}{ccccccc}
+\toprule
+\multirow{2}{*}{Setting}
+& \multirow{2}{*}{$H_0$}
+& \multirow{2}{*}{$H_1$}
+& \multicolumn{4}{c}{Sample Size ($N=J$)} \\
+\cmidrule(lr){4-7}
+& & & 500 & 1000 & 2000 & 5000 \\
+\midrule
+\multirow{4}{*}{$H_0$ is true} & $0.4$ & $\neq 0.4$ & 0.061 & 0.041 & 0.041 & 0.047 \\
+ & $0.4\,\mathbf{1}_2$ & $\neq 0.4\,\mathbf{1}_2$ & 0.059 & 0.048 & 0.048 & 0.054 \\
+ & $0.4\,\mathbf{1}_3$ & $\neq 0.4\,\mathbf{1}_3$ & 0.062 & 0.046 & 0.052 & 0.041 \\
+ & $0.4\,\mathbf{1}_4$ & $\neq 0.4\,\mathbf{1}_4$ & 0.067 & 0.050 & 0.045 & 0.043 \\
+\addlinespace
+\multirow{3}{*}{$H_1$ is true} & $0.4\,\mathbf{1}_4$ & $(0.3,0.4,0.4,0.4)$ & 0.262 & 0.369 & 0.654 & 0.977 \\
+ & $0.4\,\mathbf{1}_3$ & $(0.3,0.4,0.4)$ & 0.267 & 0.443 & 0.719 & 0.984 \\
+ & $0.4\,\mathbf{1}_4$ & $(0.3,0.3,0.4,0.4)$ & 0.570 & 0.788 & 0.980 & 1.000 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Average rejection rates over 1,000 independent replications for the
+$K=5$ Poisson simulation using the estimated covariance matrix $\hat{\boldsymbol{\Sigma}}_j$. The top block reports type-I error
+under $H_0:\boldsymbol{\theta}_{j,\mathcal I}=0.4\,\mathbf{1}_{|\mathcal I|}$;
+$\mathbf{1}_m$ denotes the length-$m$ vector of ones. The bottom block reports
+empirical power under the listed alternatives. All true loadings are strictly
+positive, and the significance level is $\alpha=0.05$.}
+\label{tab:inf_pois_k5_est_sigma}
+\end{table}
+
+\clearpage
+
+% TABLE 5: K=5 Poisson K5_oracle covariance.
+% Null rows are ordered by number of tested entries: 1, 2, 3, 4.
+% Power keys: four_entry_power_one, three_entry_power_one, four_entry_power_two.
+% Corresponding (item row, tested coordinates): (2,2:5), (3,3:5), (3,2:5).
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tabular}{ccccccc}
+\toprule
+\multirow{2}{*}{Setting}
+& \multirow{2}{*}{$H_0$}
+& \multirow{2}{*}{$H_1$}
+& \multicolumn{4}{c}{Sample Size ($N=J$)} \\
+\cmidrule(lr){4-7}
+& & & 500 & 1000 & 2000 & 5000 \\
+\midrule
+\multirow{4}{*}{$H_0$ is true} & $0.4$ & $\neq 0.4$ & 0.053 & 0.040 & 0.040 & 0.046 \\
+ & $0.4\,\mathbf{1}_2$ & $\neq 0.4\,\mathbf{1}_2$ & 0.053 & 0.039 & 0.044 & 0.052 \\
+ & $0.4\,\mathbf{1}_3$ & $\neq 0.4\,\mathbf{1}_3$ & 0.063 & 0.044 & 0.055 & 0.041 \\
+ & $0.4\,\mathbf{1}_4$ & $\neq 0.4\,\mathbf{1}_4$ & 0.055 & 0.046 & 0.045 & 0.042 \\
+\addlinespace
+\multirow{3}{*}{$H_1$ is true} & $0.4\,\mathbf{1}_4$ & $(0.3,0.4,0.4,0.4)$ & 0.207 & 0.334 & 0.647 & 0.980 \\
+ & $0.4\,\mathbf{1}_3$ & $(0.3,0.4,0.4)$ & 0.216 & 0.417 & 0.714 & 0.985 \\
+ & $0.4\,\mathbf{1}_4$ & $(0.3,0.3,0.4,0.4)$ & 0.523 & 0.782 & 0.984 & 1.000 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Average rejection rates over 1,000 independent replications for the
+$K=5$ Poisson simulation using the ground-truth covariance matrix $\boldsymbol{\Sigma}_j$. The top block reports type-I error
+under $H_0:\boldsymbol{\theta}_{j,\mathcal I}=0.4\,\mathbf{1}_{|\mathcal I|}$;
+$\mathbf{1}_m$ denotes the length-$m$ vector of ones. The bottom block reports
+empirical power under the listed alternatives. All true loadings are strictly
+positive, and the significance level is $\alpha=0.05$.}
+\label{tab:inf_pois_k5_true_sigma}
+\end{table}
+
+\end{document}
