@@ -1,6 +1,6 @@
 # Inference studies
 
-Run scripts from the repository root with Rscript.
+Run scripts from the reproducibility_materials root with Rscript.
 USE_MULTICORE and N_CORES follow the settings used in the other studies.
 Each production setting has 1,000 replications, null 0.4 and shifted
 alternative 0.3, with no zero Theta entries or Q-based loading generation.

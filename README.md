@@ -7,26 +7,23 @@ All paths in this README are relative to the repository root. Run every command 
 ## Directory structure
 
 ```text
-CRYSTAL/
+./
+├── README.md
+├── LICENSE
 ├── code/
-│   ├── application/
-│   └── simulation/
 ├── data/
-│   ├── raw/
-│   └── processed/
+├── manuscript/
 └── output/
-    ├── application/
-    ├── simulation/
-    └── figures/
 ```
 
-- [code/](code/) contains the shared estimators. Run the [application scripts](code/application/) or [simulation scripts](code/simulation/) from the repository root.
-- [data/](data/) contains the raw and processed application inputs. The [data dictionary](data/DATA_DICTIONARY.md) describes both datasets.
-- [output/](output/) contains saved results, plotting scripts and published figures.
+- `code/` contains the CRYSTAL methods and the application and simulation programs.
+- `data/` contains the application data; see `data/DATA_DICTIONARY.md` for details.
+- `manuscript/` contains the accompanying manuscript material when distributed with the repository.
+- `output/` contains the saved numerical results, plotting programs, and published figures.
 
 ## Software
 
-Run the code from the repository root. `code/required_packages.txt` lists the packages for the paper workflows, and `code/software_versions.csv` records the R, Python, and package versions used to produce or verify the supplied artifacts. The following R code installs missing packages available from CRAN while excluding base-R packages and the locally supplied IBP package:
+Run the code from the repository root. `code/required_packages.txt` is the installation inventory, and `code/software_versions.csv` records the R, Python, and package versions used to produce or verify the supplied artifacts. The following R code installs missing packages available from CRAN while excluding base-R packages and the locally supplied IBP package:
 
 ```r
 packages <- readLines("code/required_packages.txt")
@@ -228,7 +225,7 @@ This section explains how to recompute the supplied numerical results and regene
 
 ### Step 1: obtain the repository and set the working directory
 
-Clone the GitHub repository or download and extract its archive. Preserve the repository structure shown above. Run commands from the directory containing this README. In the source comments, `reproducibility_materials` refers to this directory.
+Clone the GitHub repository or download and extract its archive. Preserve the repository structure shown above. In a terminal, change the root to the current repository root before running any command.
 
 The runners save to fixed paths under `output/`. A fresh run can overwrite a supplied `.rds` result.
 
@@ -248,7 +245,7 @@ The IBP scripts require the local `RcppGSLExample` package. The other analyses d
 
 ### Step 3: verify the input data
 
-Read [the data dictionary](data/DATA_DICTIONARY.md) for data sources, variable definitions, preprocessing and dimensions. The ecology inputs are under `data/raw/ecology/`. The TIMSS SPSS files, selected-item list, and official `BSATMSM5` metadata in PDF and XLS formats are under `data/raw/timss/`. The TIMSS known-Q analysis reads the supplied XLS file; no external question-metadata file is required.
+Read `data/DATA_DICTIONARY.md` for data provenance, variable definitions, preprocessing, dimensions, and redistribution notes. The ecology inputs are under `data/raw/ecology/`. The TIMSS SPSS files, selected-item list, and official `BSATMSM5` metadata in PDF and XLS formats are under `data/raw/timss/`. The TIMSS known-Q analysis reads the supplied XLS file; no external question-metadata file is required.
 
 ### Step 4: choose and run the simulation studies
 
@@ -296,10 +293,11 @@ No GPU is required. The CRYSTAL estimators, applications, and simulations other 
 
 The CRYSTAL code is distributed under the MIT License in `LICENSE`. The bundled IBP sampler is adapted from GLFM and retains its GPL (>= 2) declaration in `code/simulation/General_CRYSTAL/IBP_comparison/IBP_sampler/DESCRIPTION`.
 
-## Inference simulations
+## Updated inference simulations
 
 The five current inference studies, completed results and original-style QQ
 figures are included. They use positive dense Theta, H0=0.4, shifted
-coordinates 0.3 and 1,000 replications at each sample size. See
+coordinates 0.3 and 1,000 replications at each sample size. All paths are
+relative, and this upload contains no shell or Slurm scripts. See
 [INFERENCE_UPDATE.md](INFERENCE_UPDATE.md) for the entry points, generation
 protocol, tested coordinates and plotting commands.
