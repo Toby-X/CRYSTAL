@@ -11,7 +11,6 @@ __pycache__/
 *.so
 *.dll
 *.dylib
-simulations/results/
 code/simulation/General_CRYSTAL/IBP_comparison/IBP_sampler/config.log
 code/simulation/General_CRYSTAL/IBP_comparison/IBP_sampler/config.status
 code/simulation/General_CRYSTAL/IBP_comparison/IBP_sampler/src/Makevars

@@ -17,7 +17,6 @@ grDevices
 graphics
 grid
 haven
-nnls
 parallel
 patchwork
 pheatmap

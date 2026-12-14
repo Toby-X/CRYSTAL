@@ -7,38 +7,26 @@ All paths in this README are relative to the repository root. Run every command 
 ## Directory structure
 
 ```text
-./
-├── README.md
-├── LICENSE
+CRYSTAL/
 ├── code/
+│   ├── application/
+│   └── simulation/
 ├── data/
-├── simulations/           # earlier simulation helpers
+│   ├── raw/
+│   └── processed/
 └── output/
+    ├── application/
+    ├── simulation/
+    └── figures/
 ```
 
-- `code/` contains the CRYSTAL methods and the application and simulation programs.
-- `data/` contains the application data; see `data/DATA_DICTIONARY.md` for details.
-- `simulations/simulation_utils.R` provides data generators for earlier examples.
-- `output/` contains the saved numerical results, plotting programs, and published figures.
-
-## Compatibility with earlier scripts
-
-The paper workflows in `code/simulation/` and `code/application/` replace the
-earlier simulation runners, the dune example and the 620-student TIMSS example.
-The current applications use Scandinavian bird counts and 2,070 TIMSS students
-from five countries. See the [data dictionary](data/DATA_DICTIONARY.md).
-
-For scripts that use the earlier lowercase estimators, known-Q functions or
-wrapper names, continue to source `code/load_crystal.R`. It loads the modules
-in `code/legacy/`. This keeps the earlier `crystal_poisson.R` separate from the
-current `code/CRYSTAL_poisson.R` on case-insensitive filesystems. The original
-data generators remain in `simulations/simulation_utils.R`. The previous
-[repository snapshot](https://github.com/Toby-X/CRYSTAL/tree/7e17dea1c8b5c0cf1691469d0da11b21ffad4a57)
-includes the retired scripts and their inputs.
+- [code/](code/) contains the shared estimators. Run the [application scripts](code/application/) or [simulation scripts](code/simulation/) from the repository root.
+- [data/](data/) contains the raw and processed application inputs. The [data dictionary](data/DATA_DICTIONARY.md) describes both datasets.
+- [output/](output/) contains saved results, plotting scripts and published figures.
 
 ## Software
 
-Run the code from the repository root. `code/required_packages.txt` lists the packages for the paper workflows and the earlier estimators, and `code/software_versions.csv` records the R, Python, and package versions used to produce or verify the supplied artifacts. The following R code installs missing packages available from CRAN while excluding base-R packages and the locally supplied IBP package:
+Run the code from the repository root. `code/required_packages.txt` lists the packages for the paper workflows, and `code/software_versions.csv` records the R, Python, and package versions used to produce or verify the supplied artifacts. The following R code installs missing packages available from CRAN while excluding base-R packages and the locally supplied IBP package:
 
 ```r
 packages <- readLines("code/required_packages.txt")
