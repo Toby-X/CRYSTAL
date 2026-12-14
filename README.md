@@ -1,4 +1,4 @@
-# CRYSTAL reproducibility materials
+# CRYSTAL
 
 This repository contains the complete reproducibility materials for the CRYSTAL paper: source code, application data, saved numerical results, and figure-generation files. CRYSTAL estimates an overlapping clustering latent structure for observed data. We thank the authors of the [GLFM repository](https://github.com/ivaleraM/GLFM) for providing the prototype used by our IBP comparison runners.
 
